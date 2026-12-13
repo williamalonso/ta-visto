@@ -111,20 +111,20 @@ describe('Home — seções de recentes exibem só completed', () => {
 
   it('Filmes Assistidos Recentemente exibe só completed', () => {
     cy.contains('Filmes Assistidos Recentemente', { timeout: 10000 }).should('be.visible')
-    cy.contains('Filme Completo').should('be.visible')
-    cy.contains('Filme Assistindo').should('not.exist')
-    cy.contains('Filme Pretendo').should('not.exist')
+    cy.get('[data-testid="recent-card-test-m-completed"]').scrollIntoView().should('be.visible')
+    cy.get('[data-testid="recent-card-test-m-watching"]').should('not.exist')
+    cy.get('[data-testid="recent-card-test-m-planned"]').should('not.exist')
   })
 
   it('Séries Assistidas Recentemente exibe só completed', () => {
     cy.contains('Séries Assistidas Recentemente', { timeout: 10000 }).should('exist')
-    cy.contains('Série Completa').should('exist')
-    cy.contains('Série Assistindo').should('not.exist')
+    cy.get('[data-testid="recent-card-test-s-completed"]').should('exist')
+    cy.get('[data-testid="recent-card-test-s-watching"]').should('not.exist')
   })
 
   it('Continue Assistindo exibe itens com status watching', () => {
     cy.contains('Continue Assistindo', { timeout: 10000 }).should('exist')
-    cy.contains('Filme Assistindo').should('exist')
-    cy.contains('Série Assistindo').should('exist')
+    cy.get('[data-testid="continue-card-test-m-watching"]').should('exist')
+    cy.get('[data-testid="continue-card-test-s-watching"]').should('exist')
   })
 })

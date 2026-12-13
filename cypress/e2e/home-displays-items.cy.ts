@@ -29,22 +29,23 @@ describe('Home — exibe filmes e séries salvos', () => {
 
   it('exibe o filme finalizado na seção Filmes Assistidos Recentemente', () => {
     cy.contains('Filmes Assistidos Recentemente', { timeout: 10000 }).should('be.visible')
-    cy.contains(mockItems.movies[0].title).should('be.visible')
+    cy.get(`[data-testid="recent-card-${mockItems.movies[0].id}"]`).scrollIntoView().should('be.visible')
   })
 
   it('não exibe filme com status watching na seção Filmes Assistidos Recentemente', () => {
     cy.contains('Filmes Assistidos Recentemente', { timeout: 10000 }).should('be.visible')
-    cy.contains(mockItems.movies[1].title).should('not.exist')
+    cy.get(`[data-testid="recent-card-${mockItems.movies[0].id}"]`).scrollIntoView().should('be.visible')
+    cy.get(`[data-testid="recent-card-${mockItems.movies[1].id}"]`).should('not.exist')
   })
 
   it('exibe a série finalizada na seção Séries Assistidas Recentemente', () => {
     cy.contains('Séries Assistidas Recentemente', { timeout: 10000 }).should('exist')
-    cy.contains(mockItems.series[0].title).should('exist')
+    cy.get(`[data-testid="recent-card-${mockItems.series[0].id}"]`).should('exist')
   })
 
   it('exibe filmes e séries com status watching na seção Continue Assistindo', () => {
     cy.contains('Continue Assistindo', { timeout: 10000 }).should('exist')
-    cy.contains(mockItems.movies[1].title).should('exist')
-    cy.contains(mockItems.series[1].title).should('exist')
+    cy.get(`[data-testid="continue-card-${mockItems.movies[1].id}"]`).should('exist')
+    cy.get(`[data-testid="continue-card-${mockItems.series[1].id}"]`).should('exist')
   })
 })

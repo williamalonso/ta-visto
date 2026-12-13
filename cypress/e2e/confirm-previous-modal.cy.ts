@@ -17,6 +17,7 @@
 import fixture from '../fixtures/series-with-specials.json'
 
 const SERIES_KEY = '@cinelist:series'
+const ONBOARDING_KEY = '@cinelist:onboarding_done'
 const TMDB_TV_DETAIL = `https://api.themoviedb.org/3/tv/${fixture.localItem.tmdbId}*`
 const TMDB_SEASON1 = `https://api.themoviedb.org/3/tv/${fixture.localItem.tmdbId}/season/1*`
 const TMDB_SEASON2 = `https://api.themoviedb.org/3/tv/${fixture.localItem.tmdbId}/season/2*`
@@ -49,11 +50,12 @@ describe('Modal "Marcar anteriores?"', () => {
     cy.window().then((win) => {
       const item = { ...fixture.localItem, watchedEpisodes: [] }
       win.localStorage.setItem(SERIES_KEY, JSON.stringify([item]))
+      win.localStorage.setItem(ONBOARDING_KEY, '1')
     })
 
     cy.visit(`/detail/${fixture.localItem.id}?mediaType=tv`)
     cy.wait('@tvDetail')
-    cy.contains(fixture.localItem.title, { timeout: 10000 }).should('be.visible')
+    cy.contains('Alterar', { timeout: 10000 }).should('be.visible')
   })
 
   it('abre o modal ao clicar episódio com anteriores não assistidos', () => {
@@ -61,7 +63,7 @@ describe('Modal "Marcar anteriores?"', () => {
     cy.contains('Temporada 2').click()
     cy.wait('@season2')
 
-    cy.contains('Episódio 1').first().click()
+    cy.get('[data-testid="episode-check-1"]').click()
 
     cy.contains('Marcar anteriores?').should('be.visible')
     cy.contains('Há').should('be.visible')
@@ -70,7 +72,7 @@ describe('Modal "Marcar anteriores?"', () => {
   it('Cancelar fecha o modal sem marcar nenhum episódio', () => {
     cy.contains('Temporada 2').click()
     cy.wait('@season2')
-    cy.contains('Episódio 1').first().click()
+    cy.get('[data-testid="episode-check-1"]').click()
     cy.contains('Marcar anteriores?').should('be.visible')
 
     cy.contains('Cancelar').click()
@@ -86,7 +88,7 @@ describe('Modal "Marcar anteriores?"', () => {
   it('"Só este" marca apenas o episódio clicado', () => {
     cy.contains('Temporada 2').click()
     cy.wait('@season2')
-    cy.contains('Episódio 1').first().click()
+    cy.get('[data-testid="episode-check-1"]').click()
     cy.contains('Marcar anteriores?').should('be.visible')
 
     cy.contains('Só este').click()
@@ -102,7 +104,7 @@ describe('Modal "Marcar anteriores?"', () => {
   it('"Todos + este" marca os anteriores da T1 e o episódio clicado da T2', () => {
     cy.contains('Temporada 2').click()
     cy.wait('@season2')
-    cy.contains('Episódio 1').first().click()
+    cy.get('[data-testid="episode-check-1"]').click()
     cy.contains('Marcar anteriores?').should('be.visible')
 
     cy.contains('Todos + este').click()
@@ -141,7 +143,7 @@ describe('Modal "Marcar anteriores?"', () => {
     cy.contains('Temporada 1').click()
     cy.wait('@season1')
 
-    cy.contains('Episódio 1').first().click()
+    cy.get('[data-testid="episode-check-1"]').click()
 
     cy.contains('Marcar anteriores?').should('not.exist')
     cy.window().then((win) => {

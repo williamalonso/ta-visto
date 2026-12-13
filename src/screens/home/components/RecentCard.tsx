@@ -25,6 +25,8 @@ export function RecentCard({ item }: { item: MediaItem }) {
 
   return (
     <Pressable
+      testID={`recent-card-${item.id}`}
+      accessibilityLabel={item.title}
       style={({ pressed }) => [styles.card, pressed && { opacity: 0.75 }]}
       onPress={() => router.push({ pathname: '/detail/[id]', params: { id: item.id, mediaType: item.mediaType } } as any)}
     >

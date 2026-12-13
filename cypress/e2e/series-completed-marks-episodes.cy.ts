@@ -15,6 +15,7 @@
 import fixture from '../fixtures/series-with-specials.json'
 
 const SERIES_KEY = '@cinelist:series'
+const ONBOARDING_KEY = '@cinelist:onboarding_done'
 const TMDB_TV_DETAIL = `https://api.themoviedb.org/3/tv/${fixture.localItem.tmdbId}*`
 const TMDB_SEARCH = `https://api.themoviedb.org/3/search/tv*`
 
@@ -27,24 +28,26 @@ describe('Finalizado marca só temporadas normais', () => {
   it('fluxo detalhe: Alterar → Finalizado marca temporadas normais e mantém especiais desmarcados', () => {
     cy.window().then((win) => {
       win.localStorage.setItem(SERIES_KEY, JSON.stringify([fixture.localItem]))
+      win.localStorage.setItem(ONBOARDING_KEY, '1')
     })
 
     cy.visit(`/detail/${fixture.localItem.id}?mediaType=tv`)
     cy.wait('@tvDetail')
-    cy.contains(fixture.localItem.title, { timeout: 10000 }).should('be.visible')
+    cy.contains('Alterar', { timeout: 10000 }).should('be.visible')
 
     cy.contains('Alterar').click()
-    cy.contains('Finalizado').click()
+    cy.get('[data-testid="status-option-completed"]').should('be.visible').click()
 
     cy.get('[data-testid="season-checkbox-1"]').should('contain', '✓')
     cy.get('[data-testid="season-checkbox-2"]').should('contain', '✓')
     cy.get('[data-testid="season-checkbox-0"]').should('contain', '○')
-    cy.contains('Finalizado').should('be.visible')
+    cy.contains('Alterar').parent().should('contain', 'Finalizado').and('be.visible')
   })
 
   it('fluxo busca: "+" → Finalizado marca temporadas normais no detalhe', () => {
     cy.window().then((win) => {
       win.localStorage.setItem(SERIES_KEY, JSON.stringify([]))
+      win.localStorage.setItem(ONBOARDING_KEY, '1')
     })
 
     cy.intercept('GET', TMDB_SEARCH, {
@@ -62,13 +65,20 @@ describe('Finalizado marca só temporadas normais', () => {
       },
     }).as('search')
 
+    cy.intercept('GET', 'https://api.themoviedb.org/3/trending/movie/week*', { fixture: 'trending-movies.json' }).as('trendingMovies')
+    cy.intercept('GET', 'https://api.themoviedb.org/3/trending/tv/week*', { fixture: 'trending-series.json' }).as('trendingSeries')
+
     cy.visit('/search')
-    cy.get('input[placeholder*="Buscar"]').type(fixture.localItem.title)
+    cy.wait('@trendingMovies')
+    cy.contains('Em alta', { timeout: 10000 }).should('be.visible')
+    cy.contains(/^Série$/).click()
+    cy.location('pathname').should('eq', '/search')
+    cy.get('input[placeholder*="Buscar"]').should('be.visible').and('be.enabled').type(fixture.localItem.title)
     cy.wait('@search')
 
     cy.contains(fixture.localItem.title).should('be.visible')
     cy.get('[data-testid^="add-btn-"]').first().click()
-    cy.contains('Finalizado').click()
+    cy.get('[data-testid="status-option-completed"]').should('be.visible').click()
     cy.wait('@tvDetail')
 
     cy.window().then((win) => {

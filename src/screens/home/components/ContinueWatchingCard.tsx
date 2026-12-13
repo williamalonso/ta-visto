@@ -31,6 +31,8 @@ export function ContinueWatchingCard({ item, index = 0, onPlayPress }: Props) {
   return (
     <Reanimated.View entering={FadeIn.delay(index * 70).duration(350)} style={styles.wrapper}>
       <Pressable
+        testID={`continue-card-${item.id}`}
+        accessibilityLabel={item.title}
         style={({ pressed }) => [styles.card, pressed && styles.pressed]}
         onPress={() => router.push({ pathname: '/detail/[id]', params: { id: item.id, mediaType: item.mediaType } } as any)}
       >
