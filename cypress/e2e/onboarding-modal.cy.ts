@@ -14,7 +14,6 @@ const SERIES_KEY = '@cinelist:series'
 
 describe('Onboarding modal', () => {
   beforeEach(() => {
-    cy.on('uncaught:exception', () => false)
     cy.window().then((win) => {
       win.localStorage.removeItem(ONBOARDING_KEY)
       win.localStorage.setItem(MOVIES_KEY, JSON.stringify([]))

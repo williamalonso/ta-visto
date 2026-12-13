@@ -22,7 +22,6 @@ function visitWithHour(hour: number) {
 
 describe('Saudação por horário', () => {
   beforeEach(() => {
-    cy.on('uncaught:exception', () => false)
   })
 
   it('exibe "Boa madrugada," entre 00h e 04h', () => {

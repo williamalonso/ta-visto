@@ -18,7 +18,6 @@ const ONBOARDING_KEY = '@cinelist:onboarding_done'
 
 describe('Home — exibe filmes e séries salvos', () => {
   beforeEach(() => {
-    cy.on('uncaught:exception', () => false)
     cy.window().then((win) => {
       win.localStorage.setItem(MOVIES_KEY, JSON.stringify(mockItems.movies))
       win.localStorage.setItem(SERIES_KEY, JSON.stringify(mockItems.series))

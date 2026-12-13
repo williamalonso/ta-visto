@@ -24,7 +24,6 @@ const mockMovieDetail = {
 
 describe('Busca — badge some após remoção na tela de detalhes', () => {
   beforeEach(() => {
-    cy.on('uncaught:exception', () => false)
 
     cy.intercept('GET', TMDB_TRENDING_MOVIE, { fixture: 'trending-movies.json' }).as('trendingMovies')
     cy.intercept('GET', TMDB_TRENDING_TV,    { fixture: 'trending-series.json' }).as('trendingSeries')

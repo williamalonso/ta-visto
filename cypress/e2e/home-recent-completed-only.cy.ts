@@ -100,7 +100,6 @@ const series = [
 
 describe('Home — seções de recentes exibem só completed', () => {
   beforeEach(() => {
-    cy.on('uncaught:exception', () => false)
     cy.window().then((win) => {
       win.localStorage.setItem(MOVIES_KEY, JSON.stringify(movies))
       win.localStorage.setItem(SERIES_KEY, JSON.stringify(series))

@@ -28,7 +28,6 @@ const season1Episodes = {
 
 describe('Modal "Marcar temporada?"', () => {
   beforeEach(() => {
-    cy.on('uncaught:exception', () => false)
 
     cy.intercept('GET', TMDB_TV_DETAIL, { body: fixture.tmdbDetail }).as('tvDetail')
     cy.intercept('GET', TMDB_SEASON1, { body: season1Episodes }).as('season1')

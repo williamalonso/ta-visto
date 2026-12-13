@@ -76,7 +76,6 @@ function chooseStatus(status: string) {
 
 describe('Confete ao finalizar', () => {
   beforeEach(() => {
-    cy.on('uncaught:exception', () => false)
     cy.intercept('GET', `https://api.themoviedb.org/3/movie/${movie.tmdbId}*`, { body: movieDetail }).as('movieDetail')
   })
 

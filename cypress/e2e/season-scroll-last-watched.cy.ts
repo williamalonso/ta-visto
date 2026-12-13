@@ -50,7 +50,6 @@ function visitWithWatched(watchedEpisodes: string[]) {
 
 describe('Scroll até o último episódio assistido', () => {
   beforeEach(() => {
-    cy.on('uncaught:exception', () => false)
     cy.intercept('GET', `https://api.themoviedb.org/3/tv/${fixture.localItem.tmdbId}*`, { body: tvDetail }).as('tvDetail')
     cy.intercept('GET', `https://api.themoviedb.org/3/tv/${fixture.localItem.tmdbId}/season/1*`, { body: season1Episodes }).as('season1')
   })

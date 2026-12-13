@@ -40,7 +40,6 @@ const episodeDetail = {
 
 describe('Modal de detalhes do episódio', () => {
   beforeEach(() => {
-    cy.on('uncaught:exception', () => false)
 
     cy.intercept('GET', TMDB_TV_DETAIL, { body: fixture.tmdbDetail }).as('tvDetail')
     cy.intercept('GET', TMDB_SEASON1, { body: season1Episodes }).as('season1')

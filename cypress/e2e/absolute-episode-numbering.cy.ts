@@ -56,7 +56,6 @@ function savedEpisodes(win: Window): string[] {
 
 describe('Numeração absoluta de episódios', () => {
   beforeEach(() => {
-    cy.on('uncaught:exception', () => false)
     cy.intercept('GET', `https://api.themoviedb.org/3/tv/${fixture.localItem.tmdbId}*`, { body: tvDetail }).as('tvDetail')
     cy.intercept('GET', `https://api.themoviedb.org/3/tv/${fixture.localItem.tmdbId}/season/2*`, { body: season2Episodes }).as('season2')
   })

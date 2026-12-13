@@ -21,7 +21,6 @@ const TMDB_SEARCH = `https://api.themoviedb.org/3/search/tv*`
 
 describe('Finalizado marca só temporadas normais', () => {
   beforeEach(() => {
-    cy.on('uncaught:exception', () => false)
     cy.intercept('GET', TMDB_TV_DETAIL, { body: fixture.tmdbDetail }).as('tvDetail')
   })
 

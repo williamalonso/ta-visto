@@ -41,8 +41,6 @@ const season2Episodes = {
 
 describe('Modal "Marcar anteriores?"', () => {
   beforeEach(() => {
-    cy.on('uncaught:exception', () => false)
-
     cy.intercept('GET', TMDB_TV_DETAIL, { body: fixture.tmdbDetail }).as('tvDetail')
     cy.intercept('GET', TMDB_SEASON1, { body: season1Episodes }).as('season1')
     cy.intercept('GET', TMDB_SEASON2, { body: season2Episodes }).as('season2')

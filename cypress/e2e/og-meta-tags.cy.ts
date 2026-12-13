@@ -8,7 +8,6 @@
 
 describe('Open Graph meta tags', () => {
   beforeEach(() => {
-    cy.on('uncaught:exception', () => false)
     cy.visit('/')
   })
 
