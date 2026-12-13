@@ -45,9 +45,6 @@
       "expo-status-bar",
       "expo-sharing"
     ],
-    "router": {
-      "root": "src/app"
-    },
     "experiments": {
       "typedRoutes": true
     }
