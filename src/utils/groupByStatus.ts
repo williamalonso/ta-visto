@@ -2,9 +2,28 @@ import { MediaItem, MediaStatus } from '@/types'
 
 export type SortOrder = 'recent' | 'alpha'
 
+function timestamp(value: string | undefined): number | null {
+  if (typeof value !== 'string' || !value.trim()) return null
+  const time = Date.parse(value)
+  return Number.isNaN(time) ? null : time
+}
+
+function compareDatesDescending(a: number | null, b: number | null): number {
+  if (a === null) return b === null ? 0 : 1
+  if (b === null) return -1
+  return b - a
+}
+
 export function sortItems(items: MediaItem[], sort: SortOrder): MediaItem[] {
   if (sort === 'alpha') return [...items].sort((a, b) => a.title.localeCompare(b.title, 'pt'))
-  return [...items].sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+  return [...items].sort((a, b) => {
+    const createdA = timestamp(a.createdAt)
+    const createdB = timestamp(b.createdAt)
+    return compareDatesDescending(timestamp(a.updatedAt) ?? createdA, timestamp(b.updatedAt) ?? createdB)
+      || compareDatesDescending(createdA, createdB)
+      || a.title.localeCompare(b.title, 'pt')
+      || a.id.localeCompare(b.id)
+  })
 }
 
 export const STATUS_LABELS: Record<MediaStatus, string> = {
